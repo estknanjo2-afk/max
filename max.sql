@@ -1,0 +1,88 @@
+SET FOREIGN_KEY_CHECKS = 0;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET NAMES utf8mb4;
+
+CREATE DATABASE IF NOT EXISTS `bwin` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `bwin`;
+
+-- جدول الحسابات
+CREATE TABLE IF NOT EXISTS `addon_account` (
+  `name` VARCHAR(60) NOT NULL,
+  `label` VARCHAR(100) NOT NULL,
+  `shared` INT(11) NOT NULL,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- جدول المستخدمين
+CREATE TABLE IF NOT EXISTS `users` (
+  `identifier` VARCHAR(60) NOT NULL,
+  `accounts` LONGTEXT DEFAULT NULL,
+  `group` VARCHAR(50) DEFAULT 'user',
+  `inventory` LONGTEXT DEFAULT NULL,
+  `job` VARCHAR(50) DEFAULT 'unemployed',
+  `job_grade` INT(11) DEFAULT 0,
+  `loadout` LONGTEXT DEFAULT NULL,
+  `position` VARCHAR(255) DEFAULT NULL,
+  `firstname` VARCHAR(50) DEFAULT NULL,
+  `lastname` VARCHAR(50) DEFAULT NULL,
+  `dateofbirth` VARCHAR(25) DEFAULT NULL,
+  `sex` VARCHAR(10) DEFAULT NULL,
+  `height` VARCHAR(5) DEFAULT NULL,
+  `skin` LONGTEXT DEFAULT NULL,
+  `status` LONGTEXT DEFAULT NULL,
+  `is_dead` TINYINT(1) DEFAULT 0,
+  `phone_number` VARCHAR(20) DEFAULT NULL,
+  PRIMARY KEY (`identifier`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- جدول المركبات
+CREATE TABLE IF NOT EXISTS `vehicles` (
+  `owner` VARCHAR(60) NOT NULL,
+  `plate` VARCHAR(12) NOT NULL,
+  `vehicle` LONGTEXT DEFAULT NULL,
+  `type` VARCHAR(20) DEFAULT 'car',
+  `job` VARCHAR(20) DEFAULT NULL,
+  `stored` TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`plate`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- جدول الوظائف
+CREATE TABLE IF NOT EXISTS `jobs` (
+  `name` VARCHAR(50) NOT NULL,
+  `label` VARCHAR(50) DEFAULT NULL,
+  `whitelisted` TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- جدول الرتب
+CREATE TABLE IF NOT EXISTS `job_grades` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `job_name` VARCHAR(50) DEFAULT NULL,
+  `grade` INT(11) NOT NULL,
+  `name` VARCHAR(50) NOT NULL,
+  `label` VARCHAR(50) NOT NULL,
+  `salary` INT(11) NOT NULL,
+  `skin_male` LONGTEXT DEFAULT NULL,
+  `skin_female` LONGTEXT DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- جدول الرخص
+CREATE TABLE IF NOT EXISTS `user_licenses` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `type` VARCHAR(60) NOT NULL,
+  `owner` VARCHAR(60) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- جدول الأغراض (Items)
+CREATE TABLE IF NOT EXISTS `items` (
+  `name` VARCHAR(50) NOT NULL,
+  `label` VARCHAR(50) NOT NULL,
+  `weight` INT(11) NOT NULL DEFAULT 1,
+  `rare` TINYINT(1) NOT NULL DEFAULT 0,
+  `can_remove` TINYINT(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+SET FOREIGN_KEY_CHECKS = 1;
